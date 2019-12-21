@@ -17,6 +17,7 @@ Relocation records are 4 bytes long. The first bytes is a flag byte. This is fol
 * bits 0-3 always populated (`$0f`)
 * bit 4 (`$10`) indicates an external label
 * bit 7 (`$80`) indicates a 2-byte relocation
+* bit 6 (`$40`) indicates a 1-byte relocation with an 8-bit shift
 * bit 5 (`$20`) indicates a 3-byte relocation
 * `$ff` indicates a shift (see below)
 
@@ -39,6 +40,12 @@ Following the `$ff` record is the shift record.
 Other shift sizes are not supported.
 
 This is followed by a 3-byte address of the value before shifting (as always, assuming an origin of `$8000`)
+
+### 4F Shifting
+
+There is also a 1-relocation record shift available. This is 1-byte, 8-bit shift to an internal label.
+
+The flag byte is `$4f`.  The value stored is already shifted, so `LDA #>:LABEL` would be stored as `A9 80`, `LDA #>:LABEL+$1234` would be stored as `A9 92`, etc. 
 
 ## Labels
 
