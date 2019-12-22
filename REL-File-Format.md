@@ -41,11 +41,11 @@ Other shift sizes are not supported.
 
 This is followed by a 3-byte address of the value before shifting (as always, assuming an origin of `$8000`)
 
-### 4F Shifting
+### `$4F` Shifting
 
 There is also a 1-relocation record shift available. This is 1-byte, 8-bit shift to an internal label.
 
-The flag byte is `$4f`.  The value stored is already shifted, so `LDA #>:LABEL` would be stored as `A9 80`, `LDA #>:LABEL+$1234` would be stored as `A9 92`, etc. 
+The flag byte is `$4f`.  The value is split, with the MSB inline and the LSB in the relocation record.
 
 ## Labels
 
