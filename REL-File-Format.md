@@ -51,6 +51,7 @@ The flag byte is `$4f`.  The value is split, with the MSB inline and the LSB in 
 
 The label type and length are encoded in the first byte.
 
+* bits 0-4 ($1f) are the label length.
 * bit 5 (`$20`) indicates an absolute label (ie, exporting an `EQU`)
 * bit 6 (`$40`) indicates a local (ENTry) label.
 * bit 7 (`$80`) indicates an EXTernal label.
