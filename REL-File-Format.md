@@ -61,6 +61,7 @@ This is followed by the label and a 3-byte address.
 For local and EQU labels, this is the label address (based on the `$8000` origin).
 
 For external labels, this is the external label number + `$8000`.
+For external direct page labels (`EXD`), this is the external label number.
 
 ## References
 * Merlin 8/16 User's Manual
