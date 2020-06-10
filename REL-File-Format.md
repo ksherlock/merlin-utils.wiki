@@ -21,6 +21,7 @@ Relocation records are 4 bytes long. The first bytes is a flag byte. This is fol
 * bit 5 (`$20`) indicates a 3-byte relocation
 * bit 7 and 5 (`$a0`) indicates a 2-byte, byte swapped relocation (`DDB`).  
 * `$ff` indicates a shift (see below)
+* `$cf` indicates  a `DS \` (see blow)
 
 This is followed by the 16-bit offset to patch.
 
@@ -63,6 +64,10 @@ For local and EQU labels, this is the label address (based on the `$8000` origin
 
 For external labels, this is the external label number + `$8000`.
 For external direct page labels (`EXD`), this is the external label number.
+
+## `DS \`
+
+Flag byte `$cf` indicates a `DS \` opcode, which fills to the next page with a specified byte. This is followed, as before, by the 16-bit offset and the 8-bit fill byte (default is `$00`).
 
 ## References
 * Merlin 8/16 User's Manual
