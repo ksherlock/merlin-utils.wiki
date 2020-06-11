@@ -21,7 +21,8 @@ Relocation records are 4 bytes long. The first bytes is a flag byte. This is fol
 * bit 5 (`$20`) indicates a 3-byte relocation
 * bit 7 and 5 (`$a0`) indicates a 2-byte, byte swapped relocation (`DDB`).  
 * `$ff` indicates a shift (see below)
-* `$cf` indicates  a `DS \` (see blow)
+* `$ef` indicates an `ERR \` operation (see below)
+* `$cf` indicates  a `DS \` operation (see below)
 
 This is followed by the 16-bit offset to patch.
 
@@ -67,7 +68,22 @@ For external direct page labels (`EXD`), this is the external label number.
 
 ## `DS \`
 
-Flag byte `$cf` indicates a `DS \` opcode, which fills to the next page with a specified byte. This is followed, as before, by the 16-bit offset and the 8-bit fill byte (default is `$00`).
+Flag byte `$cf` indicates a `DS \` opcode, which fills to the next page with a specified byte. This is followed, as before, by the 16-bit offset (which is meaningless) and the 8-bit fill byte (default is `$00`).
+
+> When this opcode is found in an REL file, it causes the Linker to load the next file in the linker name file at the first available page boundary, and to fill memory either with zeros or with the value specified by the expression. If used, this opcode should only be placed at the end of your source file.
+
+
+## `ERR \`
+Flag byte `$ef` indicates an `ERR \` opcode.  This is followed by a 24-bit value.
+
+> This opcode will instruct the Linker to check that the last byte of the current file does not extend to
+"expression" or beyond. The expression must be absoulute and not a relative expression.
+
+> If the Linker finds this is not the case, linking will abort with the message: CONSTRAINT
+ERROR: followed by the value of the expression in the ERR opcode.
+
+> The position of this opcode in a REL file has no bearing on its action. It is recommended that it be
+put at the end of a file.
 
 ## References
 * Merlin 8/16 User's Manual
