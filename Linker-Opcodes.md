@@ -3,6 +3,13 @@
 
 *Doubles* link speed of Linker in those files that have only one `SAV`
 
+
+## NOL
+```
+        NOL
+```
+Causes all assemblies to be done with a default of LST OFF instead of the usual ON default.
+
 ## LEN
 
 ```
