@@ -6,7 +6,7 @@ Relocatable intermediate files are generated via the `REL` pseudo op. OMF object
 The file is assembled, and all expressions are evaluated, with an origin of `$8000`.  External labels are given an address of `$8000`
 
 Bytes 0 -- (aux type-1) are the assembled data.
-This is followed by 0 or more relation records, a 0 byte, 0 or more label entries, and a 0 byte.  
+This is followed by 0 or more relocation records, a 0 byte, 0 or more label entries, and a 0 byte.  
 
 ## Relocation Records
 
