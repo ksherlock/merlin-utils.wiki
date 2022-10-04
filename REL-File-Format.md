@@ -26,7 +26,7 @@ Relocation records are 4 bytes long. The first bytes is a flag byte. This is fol
 
 This is followed by the 16-bit offset to patch.
 
-For external symbols, the 4th bytes is the symbol number (which starts at 0). For local symbols, the 4th byte is the low byte of the operand at the offset.
+For external symbols, the 4th byte is the symbol number (which starts at 0). For local symbols, the 4th byte is the low byte of the operand at the offset.
 
 ### Shifting
 
@@ -77,7 +77,7 @@ Flag byte `$cf` indicates a `DS \` opcode, which fills to the next page with a s
 Flag byte `$ef` indicates an `ERR \` opcode.  This is followed by a 24-bit value.
 
 > This opcode will instruct the Linker to check that the last byte of the current file does not extend to
-"expression" or beyond. The expression must be absoulute and not a relative expression.
+"expression" or beyond. The expression must be absolute and not a relative expression.
 
 > If the Linker finds this is not the case, linking will abort with the message: CONSTRAINT
 ERROR: followed by the value of the expression in the ERR opcode.
