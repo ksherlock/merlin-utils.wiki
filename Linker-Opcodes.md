@@ -47,10 +47,13 @@ Examples:
         POS     LABEL3      ; Set LABEL3 to length of FILE4 + FILE5
         SAV     PROGRAM     ; Save final object file.
 
-
-
-
-
 ```
+
+## VER
+```
+        VER       NUMBER
+```
+This is used to specify the version of the OMF, i.e. the System Loader, that is to be used with the output object file. Versions 1 and 2 are supported.  This the operand must be `$1` or `$2`.  The `VER` instruction should come *before* any other linking instructions except `ASM`s, which are not dependent on the version of the Loader in use.  ProDOS 15 version 1.2 uses version 2 of the loader format, and this is the default version used by the GS Linker if `VER` is not specified.  You will have to decide what OMF version to use.  If you specify OMF version 1, your file can be loaded by any version of ProDOS 16.  If you specify OMF version 2, ProDOS 16 version 1.2 or later will be required.
+
 
 * Merlin 8/16 Supplement
