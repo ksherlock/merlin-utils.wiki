@@ -20,6 +20,7 @@ Relocation records are 4 bytes long. The first bytes is a flag byte. This is fol
 * bit 6 (`$40`) indicates a 1-byte relocation with an 8-bit shift
 * bit 5 (`$20`) indicates a 3-byte relocation
 * bit 7 and 5 (`$a0`) indicates a 2-byte, byte swapped relocation (`DDB`).  
+* `$0f` indicates a 1-byte relocation
 * `$ff` indicates a shift (see below)
 * `$ef` indicates an `ERR \` operation (see below)
 * `$cf` indicates  a `DS \` operation (see below)
