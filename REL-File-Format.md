@@ -27,7 +27,9 @@ Relocation records are 4 bytes long. The first bytes is a flag byte. This is fol
 
 This is followed by the 16-bit offset to patch.
 
-For external symbols, the 4th byte is the symbol number (which starts at 0). For local symbols, the 4th byte is the low byte of the operand at the offset.
+For external symbols, the 4th byte is the symbol number (which starts at 0). The inline operand bytes at offset (1-4 bytes) are an offset from the symbol, biased by $8000.
+
+For local symbols, the 4th byte is the low byte of the operand at the offset.
 
 ### Shifting
 
