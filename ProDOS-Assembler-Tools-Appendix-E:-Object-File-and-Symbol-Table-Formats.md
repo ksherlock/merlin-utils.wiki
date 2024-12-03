@@ -12,7 +12,7 @@ BIN output file type to SYS for creating a ProDOS interpreter file.
 
 You can use the BLOAD command to load Binary files produced by the
 Assembler, or, if your program is properly coded, you can BRUN your
-program from the normal BASIC/ProdDOS environment (not not from within
+program from the normal BASIC/ProDOS environment (not not from within
 the Editor Assembler system).  To be executable by the BRUN command,
 your program must being with executable code, not data, at the lowest
 address for which object code is generated.
@@ -53,13 +53,13 @@ this context.
 | 4    | Low 8 buts of 16-bit value for an 8-bit field containing upper 8 bits, zero if $40 bit clear in RLD byte one.  Or, if the $10 bit is set, then this is the ESD symbol number. |
 | N*4+1 | Binary 00 marks end of RLD. |
 | N*4+2 | Beginning of optional external symbol directory (ESD). This area will only contain bytes if an EXRTN and/or ENTRY directive occurs in the the program. |
-| 1 to sl | The EXTRN/ENTRY symbolic namf of length sl bytes. All bytes have their $80 but set except the last one. |
+| 1 to sl | The EXTRN/ENTRY symbolic name of length sl bytes. All bytes have their $80 but set except the last one. |
 | sl+1    | Symbol type flag byte defines which type of symbol EXTRN/ENTRY. |
 |         | $10 bit Set => EXRTN symbol type |
 |         | $08 bit Set => ENTRY symbol type. |
 | sl+2    | EXTRN/ENTRY symbol number referred to by an RLD entry wit the EXT but set on. |
 | sl+3    | High byte of offset for ENTRY type symbol (low is in sl+2).|
-| End mark | Binary xero byte marks end of the ESD entries, of which there may be zero. |
+| End mark | Binary zero byte marks end of the ESD entries, of which there may be zero. |
 
 ## Symbol Table Formats
 
@@ -125,7 +125,7 @@ the symbol.
 The symbol was defined as an external symbol via the EXTRN directive.
 This cause the symbol to be put into the ESD and prevents the symbol
 from being considered undefined, even though no value is assigned to the
-symbl.  Using such as symbol causes an RLD entry to be marked as EXT and
+symbol.  Using such as symbol causes an RLD entry to be marked as EXT and
 causes the external symbol number to be put in the RLD entry in place of
 the relative offset.  EXTeRNal symbols can represent only undefined
 16-biy values (not 8-bit or zero page values).
@@ -151,7 +151,7 @@ during pass two.
 
 #### $01 bit (Forward-Referenced bit)
 
-A formward reference forced the symbol to be considered a 16-bit value.
+A forward reference forced the symbol to be considered a 16-bit value.
 Zero page labels print in the symbol dump with blanks for the first two
 bytes.  They print with two zeros when this bit is set.  If the
 definition is moved forward so that the symbol is defined before it is
